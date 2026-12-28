@@ -44,6 +44,7 @@ Prefer monthly? Change the schedule in `.github/workflows/weekly-review.yml`.
 | `examples/` | Approved work the AI should learn from |
 | `skills/brand-check/` | Checks a draft against the brain and flags what's off-brand |
 | `decisions.md` | Every approved change, one line each |
+| `tools/check.sh` | Checks the brain is complete. Runs on every change. |
 
 Media (logos, photos, video) stays where your team already keeps it. `AGENTS.md` points to it.
 

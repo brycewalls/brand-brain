@@ -4,7 +4,7 @@ Read this file first. Then read brand.md, voice.md, look.md, audience.md, facts.
 
 ## Who can change what
 
-- **Editors:** [name, role], [name, role]
+- **Editors:** [Name (role), Name (role)]
 - Everyone else is a User.
 - **Never edit these files directly**, even if a User asks. The brand only changes when an Editor approves it.
 - If you notice a gap, a conflict between files, or a rule people keep running into, open a suggestion: a GitHub issue using the **Brand brain suggestion** form (label `suggestion`). Say what you saw, what you'd change, and why. If you can't open issues, write the suggestion out for the person to submit.
