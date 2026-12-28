@@ -1,0 +1,49 @@
+name: Brand brain suggestion
+description: Suggest a change to the brand brain. An Editor reviews it in the weekly review.
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: dropdown
+    id: file
+    attributes:
+      label: Which part of the brain?
+      options:
+        - brand.md
+        - voice.md
+        - look.md
+        - audience.md
+        - facts.md
+        - constraints.md
+        - examples/
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What did you notice?
+      description: The draft, prompt, or moment that showed the gap. Quote it if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: The new or updated rule, in one or two lines.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+    validations:
+      required: false
+  - type: dropdown
+    id: from
+    attributes:
+      label: Who's suggesting this?
+      options:
+        - A person
+        - An AI assistant
+    validations:
+      required: true

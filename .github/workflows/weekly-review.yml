@@ -1,0 +1,47 @@
+name: Weekly review
+
+# Gathers every open suggestion into one issue for the Editors.
+# Change the cron line for a different rhythm, e.g. "0 16 1 * *" for monthly.
+on:
+  schedule:
+    - cron: "0 16 * * 1"   # Mondays at 16:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build the weekly review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh label create suggestion --color 1d76db --description "A suggested change to the brand brain" --repo "$REPO" 2>/dev/null || true
+          gh label create review --color 0e8a16 --description "Weekly review for the Editors" --repo "$REPO" 2>/dev/null || true
+
+          list=$(gh issue list --repo "$REPO" --label suggestion --state open --limit 100 \
+            --json number,title,createdAt \
+            --jq '.[] | "- [ ] #\(.number) \(.title) (opened \(.createdAt[:10]))"')
+
+          if [ -z "$list" ]; then
+            echo "No open suggestions this week."
+            exit 0
+          fi
+
+          count=$(printf '%s\n' "$list" | wc -l | tr -d ' ')
+          today=$(date -u +%F)
+          body=$(printf '%s\n\n%s\n\n%s\n' \
+            "$count open suggestion(s) for the Editors. For each one: approve it (edit the brain in a pull request, add one line to decisions.md, and close the issue) or close it with a short reason." \
+            "$list" \
+            "Close this review once every box is checked.")
+
+          # Close last week's review so there's only ever one open.
+          for n in $(gh issue list --repo "$REPO" --label review --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --repo "$REPO" --comment "Replaced by the $today review."
+          done
+
+          gh issue create --repo "$REPO" --label review --title "Weekly review: $today" --body "$body"
